@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Печки-Лавочки — авторская русская кухня в Бишкеке</title>
+  <meta name="description" content="Ресторан «Печки-Лавочки» — авторская русская кухня в центре Бишкека. Борщи, пельмени, пироги из печи. Киевская ул., 27/1. Ежедневно 10:00–22:30.">
+  <meta name="keywords" content="Печки-Лавочки, русская кухня, ресторан Бишкек, борщ, пельмени, пироги, Киевская улица">
+  <meta property="og:title" content="Печки-Лавочки — авторская русская кухня в Бишкеке">
+  <meta property="og:description" content="Борщи, пельмени, пироги и уют, как у бабушки. Киевская ул., 27/1. Рейтинг ★ 4.6 в 2ГИС.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://pechki-lavochki.kg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Печки-Лавочки — авторская русская кухня в Бишкеке">
+  <meta name="twitter:description" content="Борщи, пельмени, пироги и уют, как у бабушки в центре Бишкека.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'pl-red': '#B22222',
+            'pl-red-dark': '#8B1A1A',
+            'pl-gold': '#D4A017',
+            'pl-gold-light': '#E8B84A',
+            'pl-cream': '#F5F0E8',
+            'pl-wood': '#C4A882',
+            'pl-wood-dark': '#8B6914',
+            'pl-dark': '#2C1810',
+          },
+          fontFamily: {
+            serif: ['Georgia', 'Times New Roman', 'serif'],
+            sans: ['Segoe UI', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.2); }
+    }
+    @keyframes khokhloma {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .animate-on-scroll.delay-1 { transition-delay: 0.1s; }
+    .animate-on-scroll.delay-2 { transition-delay: 0.2s; }
+    .animate-on-scroll.delay-3 { transition-delay: 0.3s; }
+    .animate-on-scroll.delay-4 { transition-delay: 0.4s; }
+    .animate-on-scroll.delay-5 { transition-delay: 0.5s; }
+
+    .hero-parallax {
+      background-attachment: fixed;
+      background-position: center;
+      background-size: cover;
+    }
+    @media (max-width: 768px) {
+      .hero-parallax { background-attachment: scroll; }
+    }
+
+    .menu-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 16px 40px rgba(178, 34, 34, 0.18);
+    }
+
+    .khokhloma-border {
+      background: linear-gradient(90deg, #B22222, #D4A017, #B22222, #D4A017);
+      background-size: 300% 100%;
+      animation: khokhloma 6s linear infinite;
+    }
+
+    .wood-texture {
+      background-color: #C4A882;
+      background-image:
+        repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(0,0,0,0.03) 40px, rgba(0,0,0,0.03) 41px),
+        repeating-linear-gradient(0deg, transparent, transparent 8px, rgba(0,0,0,0.02) 8px, rgba(0,0,0,0.02) 9px);
+    }
+
+    .hero-overlay {
+      background: linear-gradient(135deg, rgba(44,24,16,0.82) 0%, rgba(178,34,34,0.55) 50%, rgba(44,24,16,0.75) 100%);
+    }
+
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #D4A017;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    .status-open { color: #16a34a; }
+    .status-closed { color: #dc2626; }
+    .status-dot-open { background: #16a34a; animation: pulse-dot 2s infinite; }
+    .status-dot-closed { background: #dc2626; }
+
+    .mobile-bar {
+      transform: translateY(100%);
+      transition: transform 0.4s ease;
+    }
+    .mobile-bar.show { transform: translateY(0); }
+
+    .pattern-dots {
+      background-image: radial-gradient(circle, #D4A01733 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="font-sans text-pl-dark bg-pl-cream antialiased">
+
+  <!-- Навигация -->
+  <header id="top" class="fixed top-0 left-0 right-0 z-50 bg-pl-dark/95 backdrop-blur-sm shadow-lg">
+    <nav class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2 group">
+        <span class="text-2xl">🏠</span>
+        <span class="font-serif text-pl-gold font-bold text-lg group-hover:text-pl-gold-light transition-colors">Печки-Лавочки</span>
+      </a>
+      <div class="hidden md:flex items-center gap-6 text-pl-cream/90 text-sm">
+        <a href="#about" class="nav-link hover:text-pl-gold transition-colors">О нас</a>
+        <a href="#menu" class="nav-link hover:text-pl-gold transition-colors">Меню</a>
+        <a href="#delivery" class="nav-link hover:text-pl-gold transition-colors">Доставка</a>
+        <a href="#reviews" class="nav-link hover:text-pl-gold transition-colors">Отзывы</a>
+        <a href="#contacts" class="nav-link hover:text-pl-gold transition-colors">Контакты</a>
+        <span id="nav-status" class="flex items-center gap-1.5 text-xs font-medium px-2 py-1 rounded-full bg-white/10">
+          <span id="nav-status-dot" class="w-2 h-2 rounded-full"></span>
+          <span id="nav-status-text">—</span>
+        </span>
+      </div>
+      <a href="#booking" class="hidden md:inline-block bg-pl-red hover:bg-pl-red-dark text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors">
+        Забронировать
+      </a>
+      <button id="mobile-menu-btn" class="md:hidden text-pl-cream text-2xl" aria-label="Меню">☰</button>
+    </nav>
+    <div id="mobile-menu" class="hidden md:hidden bg-pl-dark border-t border-white/10 px-4 py-3 space-y-2">
+      <a href="#about" class="block text-pl-cream/90 py-2 hover:text-pl-gold">О нас</a>
+      <a href="#menu" class="block text-pl-cream/90 py-2 hover:text-pl-gold">Меню</a>
+      <a href="#delivery" class="block text-pl-cream/90 py-2 hover:text-pl-gold">Доставка</a>
+      <a href="#reviews" class="block text-pl-cream/90 py-2 hover:text-pl-gold">Отзывы</a>
+      <a href="#contacts" class="block text-pl-cream/90 py-2 hover:text-pl-gold">Контакты</a>
+      <a href="#booking" class="block text-pl-gold font-semibold py-2">Забронировать столик</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero-parallax relative min-h-screen flex items-center justify-center wood-texture"
+    style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%22800%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23C4A882%22/%3E%3Cstop offset=%2250%25%22 stop-color=%22%23A08060%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%238B6914%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill=%22url(%23g)%22 width=%221200%22 height=%22800%22/%3E%3C/svg%3E');">
+    <div class="hero-overlay absolute inset-0"></div>
+    <div class="relative z-10 text-center px-4 pt-24 pb-16 max-w-4xl mx-auto">
+      <div class="mb-4 inline-block">
+        <div class="h-1 w-24 mx-auto khokhloma-border rounded mb-6"></div>
+      </div>
+      <h1 class="font-serif text-5xl md:text-7xl font-bold text-white mb-4 drop-shadow-lg" style="animation: fadeInUp 1s ease;">
+        Печки-Лавочки
+      </h1>
+      <p class="text-pl-cream/95 text-lg md:text-xl max-w-2xl mx-auto mb-6 leading-relaxed" style="animation: fadeInUp 1s ease 0.2s both;">
+        Авторская русская кухня в центре Бишкека. Борщи, пельмени, пироги и уют, как у бабушки
+      </p>
+      <div class="flex flex-wrap justify-center gap-3 mb-8" style="animation: fadeInUp 1s ease 0.4s both;">
+        <span class="bg-white/15 backdrop-blur text-white px-4 py-2 rounded-full text-sm font-medium">
+          ★ 4.6 <span class="text-pl-gold-light">(2ГИС, 552 оценки)</span>
+        </span>
+        <span class="bg-white/15 backdrop-blur text-white px-4 py-2 rounded-full text-sm font-medium">
+          ★ 5.0 <span class="text-pl-gold-light">(Yandex)</span>
+        </span>
+        <span id="hero-status" class="bg-white/15 backdrop-blur px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2">
+          <span id="hero-status-dot" class="w-2.5 h-2.5 rounded-full"></span>
+          <span id="hero-status-text">Проверяем...</span>
+        </span>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center mb-10" style="animation: fadeInUp 1s ease 0.6s both;">
+        <a href="#booking" class="bg-pl-red hover:bg-pl-red-dark text-white font-semibold px-8 py-3.5 rounded-xl transition-all hover:shadow-lg hover:shadow-pl-red/30 text-center">
+          Забронировать столик
+        </a>
+        <a href="#menu" class="bg-pl-gold hover:bg-pl-gold-light text-pl-dark font-semibold px-8 py-3.5 rounded-xl transition-all hover:shadow-lg text-center">
+          Посмотреть меню
+        </a>
+        <a href="#delivery" class="border-2 border-white/60 hover:border-pl-gold hover:text-pl-gold text-white font-semibold px-8 py-3.5 rounded-xl transition-all text-center">
+          Заказать доставку
+        </a>
+      </div>
+      <div class="text-pl-cream/80 text-sm md:text-base space-y-1" style="animation: fadeIn 1.2s ease 0.8s both;">
+        <p>📍 Киевская улица, 27/1, Бишкек, Кыргызстан</p>
+        <p>🕐 Ежедневно 10:00–22:30</p>
+      </div>
+      <div class="mt-8 text-pl-cream/50 text-xs">
+        <p>Старый сайт pechki-lavochki.kg больше не работает — добро пожаловать на наш новый лендинг!</p>
+      </div>
+    </div>
+    <a href="#about" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/60 hover:text-pl-gold transition-colors" style="animation: float 3s ease-in-out infinite;" aria-label="Вниз">
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    </a>
+  </section>
+
+  <!-- Почему мы -->
+  <section id="about" class="py-20 px-4 pattern-dots">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14 animate-on-scroll">
+        <div class="h-1 w-16 mx-auto khokhloma-border rounded mb-4"></div>
+        <h2 class="font-serif text-3xl md:text-4xl font-bold text-pl-dark mb-3">Почему мы</h2>
+        <p class="text-pl-dark/70 max-w-xl mx-auto">Настоящая русская кухня с душой — в самом сердце Бишкека</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="animate-on-scroll delay-1 bg-white rounded-2xl p-6 shadow-md border border-pl-wood/20 hover:border-pl-red/30 transition-colors">
+          <span class="text-4xl mb-3 block">🥣</span>
+          <h3 class="font-serif text-xl font-bold text-pl-red mb-2">Настоящие борщи</h3>
+          <p class="text-pl-dark/70">Красный и зелёный, как у бабушки — с заботой и по старинному рецепту</p>
+        </div>
+        <div class="animate-on-scroll delay-2 bg-white rounded-2xl p-6 shadow-md border border-pl-wood/20 hover:border-pl-red/30 transition-colors">
+          <span class="text-4xl mb-3 block">🥟</span>
+          <h3 class="font-serif text-xl font-bold text-pl-red mb-2">Домашние пельмени</h3>
+          <p class="text-pl-dark/70">Ручная лепка — каждый пельмень сделан с любовью</p>
+        </div>
+        <div class="animate-on-scroll delay-3 bg-white rounded-2xl p-6 shadow-md border border-pl-wood/20 hover:border-pl-red/30 transition-colors">
+          <span class="text-4xl mb-3 block">🥧</span>
+          <h3 class="font-serif text-xl font-bold text-pl-red mb-2">Пироги из печи</h3>
+          <p class="text-pl-dark/70">Яблоко, вишня, творог с клубникой — аромат свежей выпечки</p>
+        </div>
+        <div class="animate-on-scroll delay-1 bg-white rounded-2xl p-6 shadow-md border border-pl-wood/20 hover:border-pl-red/30 transition-colors">
+          <span class="text-4xl mb-3 block">🍖</span>
+          <h3 class="font-serif text-xl font-bold text-pl-red mb-2">Мясо по-французски</h3>
+          <p class="text-pl-dark/70">Классика русского стола — сочное, нежное, с золотистой корочкой</p>
+        </div>
+        <div class="animate-on-scroll delay-2 bg-white rounded-2xl p-6 shadow-md border border-pl-wood/20 hover:border-pl-red/30 transition-colors">
+          <span class="text-4xl mb-3 block">🍰</span>
+          <h3 class="font-serif text-xl font-bold text-pl-red mb-2">Десерты</h3>
+          <p class="text-pl-dark/70">Трубочки со сгущёнкой, меренговый десерт — сладкое завершение трапезы</p>
+        </div>
+        <div class="animate-on-scroll delay-3 bg-white rounded-2xl p-6 shadow-md border border-pl-wood/20 hover:border-pl-red/30 transition-colors">
+          <span class="text-4xl mb-3 block">🏠</span>
+          <h3 class="font-serif text-xl font-bold text-pl-red mb-2">Домашний уют</h3>
+          <p class="text-pl-dark/70">Уютный интерьер, хохлома, тёплая атмосфера — как в гостях у бабушки</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Меню -->
+  <section id="menu" class="py-20 px-4 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14 animate-on-scroll">
+        <div class="h-1 w-16 mx-auto khokhloma-border rounded mb-4"></div>
+        <h2 class="font-serif text-3xl md:text-4xl font-bold text-pl-dark mb-3">Наше меню</h2>
+        <p class="text-pl-dark/70">Блюда, которые согревают душу</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5" id="menu-grid">
+        <!-- Карточки генерируются JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Доставка -->
+  <section id="delivery" class="py-20 px-4 wood-texture">
+    <div class="max-w-4xl mx-auto text-center animate-on-scroll">
+      <div class="h-1 w-16 mx-auto khokhloma-border rounded mb-4"></div>
+      <h2 class="font-serif text-3xl md:text-4xl font-bold text-pl-dark mb-4">Доставка</h2>
+      <p class="text-pl-dark/80 text-lg mb-10 max-w-2xl mx-auto">
+        Не хотите выходить из дома? Закажите через Glovo, Яндекс Еда или Деливери
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#" class="delivery-btn bg-[#FFC244] hover:brightness-110 text-pl-dark font-bold px-8 py-4 rounded-xl transition-all hover:shadow-lg flex items-center justify-center gap-2">
+          <span class="text-2xl">🛵</span> Glovo
+        </a>
+        <a href="#" class="delivery-btn bg-[#FC3F1D] hover:brightness-110 text-white font-bold px-8 py-4 rounded-xl transition-all hover:shadow-lg flex items-center justify-center gap-2">
+          <span class="text-2xl">🍽️</span> Яндекс Еда
+        </a>
+        <a href="#" class="delivery-btn bg-[#00B14F] hover:brightness-110 text-white font-bold px-8 py-4 rounded-xl transition-all hover:shadow-lg flex items-center justify-center gap-2">
+          <span class="text-2xl">📦</span> Деливери
+        </a>
+      </div>
+      <p class="text-pl-dark/50 text-sm mt-6">Ссылки на сервисы доставки скоро будут добавлены</p>
+    </div>
+  </section>
+
+  <!-- Отзывы -->
+  <section id="reviews" class="py-20 px-4 bg-pl-cream pattern-dots">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14 animate-on-scroll">
+        <div class="h-1 w-16 mx-auto khokhloma-border rounded mb-4"></div>
+        <h2 class="font-serif text-3xl md:text-4xl font-bold text-pl-dark mb-3">Отзывы гостей</h2>
+        <p class="text-pl-dark/70">Что говорят о нас</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <blockquote class="animate-on-scroll delay-1 bg-white rounded-2xl p-6 shadow-md border-l-4 border-pl-red">
+          <div class="text-pl-gold text-lg mb-3">★★★★★</div>
+          <p class="text-pl-dark/80 italic mb-4 leading-relaxed">«Лучшее место в Бишкеке, которого я точно не ожидал. Обстановка полностью соответствует заявленной тематике»</p>
+          <footer class="text-sm text-pl-dark/50">— гость Google</footer>
+        </blockquote>
+        <blockquote class="animate-on-scroll delay-2 bg-white rounded-2xl p-6 shadow-md border-l-4 border-pl-gold">
+          <div class="text-pl-gold text-lg mb-3">★★★★★</div>
+          <p class="text-pl-dark/80 italic mb-4 leading-relaxed">«Русская национальная кухня плюс европейская. Цены невысокие, порции большие»</p>
+          <footer class="text-sm text-pl-dark/50">— гость Yandex</footer>
+        </blockquote>
+        <blockquote class="animate-on-scroll delay-3 bg-white rounded-2xl p-6 shadow-md border-l-4 border-pl-red">
+          <div class="text-pl-gold text-lg mb-3">★★★★★</div>
+          <p class="text-pl-dark/80 italic mb-4 leading-relaxed">«Отличный сервис — вкусная еда»</p>
+          <footer class="text-sm text-pl-dark/50">— гость Yandex</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- Бронирование -->
+  <section id="booking" class="py-20 px-4 bg-white">
+    <div class="max-w-xl mx-auto animate-on-scroll">
+      <div class="text-center mb-10">
+        <div class="h-1 w-16 mx-auto khokhloma-border rounded mb-4"></div>
+        <h2 class="font-serif text-3xl md:text-4xl font-bold text-pl-dark mb-3">Забронировать столик</h2>
+        <p class="text-pl-dark/70">Оставьте заявку — мы перезвоним для подтверждения</p>
+      </div>
+      <form id="booking-form" class="bg-pl-cream rounded-2xl p-6 md:p-8 shadow-lg border border-pl-wood/20 space-y-4">
+        <div>
+          <label for="name" class="block text-sm font-medium text-pl-dark mb-1">Ваше имя</label>
+          <input type="text" id="name" name="name" required placeholder="Иван" class="w-full px-4 py-3 rounded-lg border border-pl-wood/30 focus:border-pl-red focus:ring-2 focus:ring-pl-red/20 outline-none transition-all bg-white">
+        </div>
+        <div>
+          <label for="phone" class="block text-sm font-medium text-pl-dark mb-1">Телефон</label>
+          <input type="tel" id="phone" name="phone" required placeholder="+996 XXX XXX XXX" class="w-full px-4 py-3 rounded-lg border border-pl-wood/30 focus:border-pl-red focus:ring-2 focus:ring-pl-red/20 outline-none transition-all bg-white">
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label for="date" class="block text-sm font-medium text-pl-dark mb-1">Дата</label>
+            <input type="date" id="date" name="date" required class="w-full px-4 py-3 rounded-lg border border-pl-wood/30 focus:border-pl-red focus:ring-2 focus:ring-pl-red/20 outline-none transition-all bg-white">
+          </div>
+          <div>
+            <label for="time" class="block text-sm font-medium text-pl-dark mb-1">Время</label>
+            <input type="time" id="time" name="time" required min="10:00" max="22:00" class="w-full px-4 py-3 rounded-lg border border-pl-wood/30 focus:border-pl-red focus:ring-2 focus:ring-pl-red/20 outline-none transition-all bg-white">
+          </div>
+        </div>
+        <div>
+          <label for="guests" class="block text-sm font-medium text-pl-dark mb-1">Количество гостей</label>
+          <select id="guests" name="guests" required class="w-full px-4 py-3 rounded-lg border border-pl-wood/30 focus:border-pl-red focus:ring-2 focus:ring-pl-red/20 outline-none transition-all bg-white">
+            <option value="">Выберите</option>
+            <option value="1">1 гость</option>
+            <option value="2">2 гостя</option>
+            <option value="3">3 гостя</option>
+            <option value="4">4 гостя</option>
+            <option value="5">5 гостей</option>
+            <option value="6">6+ гостей</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full bg-pl-red hover:bg-pl-red-dark text-white font-semibold py-3.5 rounded-xl transition-all hover:shadow-lg">
+          Отправить заявку
+        </button>
+        <p id="booking-success" class="hidden text-center text-green-600 font-medium py-2">
+          ✅ Заявка отправлена! Мы скоро свяжемся с вами.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Футер -->
+  <footer id="contacts" class="bg-pl-dark text-pl-cream py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-12">
+        <div class="animate-on-scroll">
+          <h2 class="font-serif text-2xl font-bold text-pl-gold mb-6">Печки-Лавочки</h2>
+          <ul class="space-y-3 text-pl-cream/80">
+            <li class="flex items-start gap-3">
+              <span>📍</span>
+              <span>Киевская ул., 27/1, Бишкек, Кыргызстан</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span>📞</span>
+              <a href="tel:+996999767777" class="hover:text-pl-gold transition-colors">+996 999 767 777 <span class="text-pl-cream/50 text-sm">(уточнить)</span></a>
+            </li>
+            <li class="flex items-start gap-3">
+              <span>🕐</span>
+              <span>10:00–22:30 ежедневно</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span id="footer-status-dot" class="mt-1.5 w-2.5 h-2.5 rounded-full flex-shrink-0"></span>
+              <span id="footer-status-text">—</span>
+            </li>
+          </ul>
+          <div class="flex flex-wrap gap-3 mt-8">
+            <a href="tel:+996999767777" class="bg-pl-red hover:bg-pl-red-dark text-white font-semibold px-5 py-2.5 rounded-lg transition-colors text-sm">
+              Позвонить
+            </a>
+            <a href="#booking" class="bg-pl-gold hover:bg-pl-gold-light text-pl-dark font-semibold px-5 py-2.5 rounded-lg transition-colors text-sm">
+              Забронировать
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Киевская+улица+27/1+Бишкек" target="_blank" rel="noopener" class="border border-pl-cream/30 hover:border-pl-gold hover:text-pl-gold font-semibold px-5 py-2.5 rounded-lg transition-colors text-sm">
+              Построить маршрут
+            </a>
+          </div>
+        </div>
+        <div class="animate-on-scroll delay-2 rounded-2xl overflow-hidden shadow-xl h-64 md:h-full min-h-[250px]">
+          <iframe
+            title="Печки-Лавочки на карте"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2924.0!2d74.59!3d42.87!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z0JrQtdGA0LrQsNC90L7QsiDQv9C40YHRgtGA0L7QstC90LAgMjcvMSwg0JHQuNGH0LXQstC10L3RgdC60LDRjywg0JrRgdC10LHQv9C40YHQutCw!5e0!3m2!1sru!2skg!4v1"
+            width="100%"
+            height="100%"
+            style="border:0; min-height:250px;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+      <div class="border-t border-white/10 pt-8 text-center text-pl-cream/40 text-sm">
+        <p>© 2026 Печки-Лавочки — авторская русская кухня в Бишкеке</p>
+        <p class="mt-1">Старый сайт pechki-lavochki.kg больше не работает</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Плавающая панель (мобильные) -->
+  <div id="mobile-bar" class="mobile-bar fixed bottom-0 left-0 right-0 z-50 md:hidden bg-pl-dark/95 backdrop-blur border-t border-white/10 px-4 py-3 flex gap-3">
+    <a href="tel:+996999767777" class="flex-1 bg-pl-gold hover:bg-pl-gold-light text-pl-dark font-semibold py-3 rounded-xl text-center text-sm transition-colors">
+      📞 Позвонить
+    </a>
+    <a href="#booking" class="flex-1 bg-pl-red hover:bg-pl-red-dark text-white font-semibold py-3 rounded-xl text-center text-sm transition-colors">
+      Забронировать
+    </a>
+  </div>
+
+  <script>
+    // Меню
+    const menuItems = [
+      { name: 'Борщ красный', emoji: '🥣', cat: 'Супы' },
+      { name: 'Борщ зелёный', emoji: '🥬', cat: 'Супы' },
+      { name: 'Куриный суп с лапшой', emoji: '🍜', cat: 'Супы' },
+      { name: 'Солянка', emoji: '🍲', cat: 'Супы' },
+      { name: 'Сельдь под шубой', emoji: '🐟', cat: 'Закуски' },
+      { name: 'Квашеная капуста', emoji: '🥬', cat: 'Закуски' },
+      { name: 'Чебурек с говядиной', emoji: '🥟', cat: 'Выпечка' },
+      { name: 'Пельмени', emoji: '🥟', cat: 'Горячее' },
+      { name: 'Мясо по-французски', emoji: '🍖', cat: 'Горячее' },
+      { name: 'Пирог с яблоком и корицей', emoji: '🥧', cat: 'Выпечка' },
+      { name: 'Пирог с вишней', emoji: '🍒', cat: 'Выпечка' },
+      { name: 'Пирог с творогом и клубникой', emoji: '🍓', cat: 'Выпечка' },
+      { name: 'Трубочки со сгущёнкой', emoji: '🍰', cat: 'Десерты' },
+      { name: 'Меренговый десерт', emoji: '🎂', cat: 'Десерты' },
+    ];
+
+    const menuGrid = document.getElementById('menu-grid');
+    menuItems.forEach((item, i) => {
+      const card = document.createElement('div');
+      card.className = `menu-card animate-on-scroll delay-${(i % 5) + 1} bg-pl-cream rounded-2xl p-5 border border-pl-wood/20 cursor-pointer group`;
+      card.innerHTML = `
+        <div class="text-3xl mb-3 group-hover:scale-110 transition-transform inline-block">${item.emoji}</div>
+        <span class="text-xs text-pl-gold font-semibold uppercase tracking-wide">${item.cat}</span>
+        <h3 class="font-serif text-lg font-bold text-pl-dark mt-1 group-hover:text-pl-red transition-colors">${item.name}</h3>
+      `;
+      menuGrid.appendChild(card);
+    });
+
+    // Intersection Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+    // Статус открыто/закрыто (10:00–22:30, часовой пояс Бишкека UTC+6)
+    function updateOpenStatus() {
+      const now = new Date();
+      const bishkek = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Bishkek' }));
+      const hours = bishkek.getHours();
+      const minutes = bishkek.getMinutes();
+      const current = hours * 60 + minutes;
+      const openTime = 10 * 60;       // 10:00
+      const closeTime = 22 * 60 + 30;   // 22:30
+      const isOpen = current >= openTime && current < closeTime;
+
+      const text = isOpen ? 'Сейчас открыто' : 'Сейчас закрыто';
+      const dotClass = isOpen ? 'status-dot-open' : 'status-dot-closed';
+      const textClass = isOpen ? 'status-open' : 'status-closed';
+
+      ['hero', 'nav', 'footer'].forEach(prefix => {
+        const dot = document.getElementById(`${prefix}-status-dot`);
+        const txt = document.getElementById(`${prefix}-status-text`);
+        if (dot) { dot.className = `w-2.5 h-2.5 rounded-full ${dotClass}`; }
+        if (txt) {
+          txt.textContent = text;
+          txt.className = prefix === 'nav' ? `text-xs font-medium ${textClass}` : textClass;
+        }
+      });
+    }
+    updateOpenStatus();
+    setInterval(updateOpenStatus, 60000);
+
+    // Мобильное меню
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Плавающая панель
+    const mobileBar = document.getElementById('mobile-bar');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      if (scrollY > 400) {
+        mobileBar.classList.add('show');
+      } else {
+        mobileBar.classList.remove('show');
+      }
+      lastScroll = scrollY;
+    }, { passive: true });
+
+    // Форма бронирования (заглушка)
+    document.getElementById('booking-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('booking-success').classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => {
+        document.getElementById('booking-success').classList.add('hidden');
+      }, 5000);
+    });
+
+    // Параллакс Hero
+    const hero = document.querySelector('.hero-parallax');
+    window.addEventListener('scroll', () => {
+      if (window.innerWidth > 768) {
+        const scrolled = window.scrollY;
+        hero.style.backgroundPositionY = `${scrolled * 0.4}px`;
+      }
+    }, { passive: true });
+
+    // Дата — минимум сегодня
+    const dateInput = document.getElementById('date');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+  </script>
+</body>
+</html>
